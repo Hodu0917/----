@@ -1,0 +1,26 @@
+name: stock-game
+
+services:
+  # 1. 데이터베이스 서비스 세팅
+  db:
+    image: postgres:15-alpine
+    container_name: stock_game_db
+    environment:
+      POSTGRES_USER: stock_user        # DB 접속 아이디
+      POSTGRES_PASSWORD: stock_password # DB 접속 비밀번호
+      POSTGRES_DB: stock_game          # 생성할 데이터베이스 이름
+    ports:
+      - "5432:5432"                     # 외부 포트 : 컨테이너 내부 포트 연결
+    volumes:
+      - db_data:/var/lib/postgresql/data # 컨테이너가 꺼져도 데이터가 날아가지 않게 저장하는 공간
+    networks:
+      - stock_network
+
+# 컨테이너들이 서로 비밀 통신을 할 수 있는 가상 네트워크 공간
+networks:
+  stock_network:
+    driver: bridge
+
+# 데이터가 저장될 가상 디스크(볼륨) 정의
+volumes:
+  db_data:
